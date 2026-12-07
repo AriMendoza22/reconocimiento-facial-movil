@@ -22,7 +22,7 @@ h3 {
   letter-spacing: 0.3px;
   text-align: center;
   background: linear-gradient(90deg, #00e5ff, #acfd00);
-  background-clip: text;
+  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -129,6 +129,18 @@ button {
   padding: 8px 10px;
   text-align: center;
   min-height: 20px;
+}
+
+#rasgosEnVivo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #e2e8f0;
 }
 
 #listaRostros {
