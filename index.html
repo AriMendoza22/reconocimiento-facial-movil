@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registro y Reconocimiento Facial Móvil</title>
-  <link rel="stylesheet" href="./estilos.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <h3>Registro y Reconocimiento Facial</h3>
@@ -24,6 +24,8 @@
     </div>
 
     <div id="estado">Toca "Iniciar cámara" para comenzar.</div>
+
+    <ul id="listaRostros"></ul>
   </div>
 
   <script type="module">
@@ -37,6 +39,7 @@
     const btnBorrar = document.getElementById("btnBorrar");
     const nombreInput = document.getElementById("nombreInput");
     const estadoEl = document.getElementById("estado");
+    const listaEl = document.getElementById("listaRostros");
 
     const RASGOS = {
       cejas: [70, 63, 105, 66, 107, 336, 296, 334, 293, 300],
@@ -52,6 +55,16 @@
 
     const leerDB = () => JSON.parse(localStorage.getItem("db_rostros_movil") || "[]");
     const guardarDB = (items) => localStorage.setItem("db_rostros_movil", JSON.stringify(items));
+
+    function renderLista() {
+      const db = leerDB();
+      listaEl.innerHTML = "";
+      for (const item of db) {
+        const li = document.createElement("li");
+        li.textContent = `${item.nombre} (${item.vector.length} medidas)`;
+        listaEl.appendChild(li);
+      }
+    }
 
     function dist(a, b) {
       return Math.hypot(a.x - b.x, a.y - b.y, (a.z || 0) - (b.z || 0));
@@ -172,13 +185,17 @@
       db.push({ nombre, vector: ultimoVector });
       guardarDB(db);
       nombreInput.value = "";
+      renderLista();
       estadoEl.textContent = `Listo: "${nombre}" guardado en la base de datos.`;
     });
 
     btnBorrar.addEventListener("click", () => {
       localStorage.removeItem("db_rostros_movil");
+      renderLista();
       estadoEl.textContent = "Registros eliminados.";
     });
+
+    renderLista();
   </script>
 </body>
 </html>
