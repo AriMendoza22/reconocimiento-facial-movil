@@ -25,8 +25,16 @@
 
     <div id="estado">Toca "Iniciar cámara" para comenzar.</div>
 
+  <div id="rasgosEnVivo">
+      <div><strong>Ojos:</strong> <span id="valOjos">--</span></div>
+      <div><strong>Cejas:</strong> <span id="valCejas">--</span></div>
+      <div><strong>Nariz:</strong> <span id="valNariz">--</span></div>
+      <div><strong>Boca:</strong> <span id="valBoca">--</span></div>
+    </div>
+
     <ul id="listaRostros"></ul>
   </div>
+
 
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
