@@ -25,16 +25,10 @@
 
     <div id="estado">Toca "Iniciar cámara" para comenzar.</div>
 
-  <div id="rasgosEnVivo">
-      <div><strong>Ojos:</strong> <span id="valOjos">--</span></div>
-      <div><strong>Cejas:</strong> <span id="valCejas">--</span></div>
-      <div><strong>Nariz:</strong> <span id="valNariz">--</span></div>
-      <div><strong>Boca:</strong> <span id="valBoca">--</span></div>
-    </div>
+    <div id="medidasDetalle"></div>
 
     <ul id="listaRostros"></ul>
   </div>
-
 
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
@@ -47,6 +41,7 @@
     const btnBorrar = document.getElementById("btnBorrar");
     const nombreInput = document.getElementById("nombreInput");
     const estadoEl = document.getElementById("estado");
+    const medidasDetalleEl = document.getElementById("medidasDetalle");
     const listaEl = document.getElementById("listaRostros");
 
     const RASGOS = {
@@ -55,6 +50,21 @@
       nariz: [168, 6, 197, 195, 5, 4, 1, 19, 94, 2, 98, 327],
       boca: [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146]
     };
+
+    const NOMBRES_MEDIDAS = [
+      "Ojo izq. ancho",
+      "Ojo izq. apertura",
+      "Ojo der. ancho",
+      "Ojo der. apertura",
+      "Ceja izq. altura",
+      "Ceja der. altura",
+      "Nariz ancho",
+      "Nariz largo",
+      "Boca ancho",
+      "Boca apertura",
+      "Nariz a boca",
+      "Rostro alto"
+    ];
 
     let landmarker = null;
     let stream = null;
@@ -72,6 +82,19 @@
         li.textContent = `${item.nombre} (${item.vector.length} medidas)`;
         listaEl.appendChild(li);
       }
+    }
+
+    function renderMedidasEnVivo(vec) {
+      if (!vec) {
+        medidasDetalleEl.innerHTML = NOMBRES_MEDIDAS
+          .map((nombre) => `<div class="medida-item"><span>${nombre}</span><strong>--</strong></div>`)
+          .join("");
+        return;
+      }
+
+      medidasDetalleEl.innerHTML = NOMBRES_MEDIDAS
+        .map((nombre, i) => `<div class="medida-item"><span>${nombre}</span><strong>${vec[i].toFixed(3)}</strong></div>`)
+        .join("");
     }
 
     function dist(a, b) {
@@ -166,6 +189,7 @@
           const lm = res.faceLandmarks[0];
           dibujarTodo(lm, canvas.width, canvas.height);
           ultimoVector = extraerVector(lm);
+          renderMedidasEnVivo(ultimoVector);
 
           const match = buscarMatch(ultimoVector);
           estadoEl.textContent = match
@@ -173,6 +197,7 @@
             : `Rostro detectado (${leerDB().length} registrados).`;
         } else {
           ultimoVector = null;
+          renderMedidasEnVivo(null);
         }
       }
       requestAnimationFrame(procesarFrame);
@@ -203,6 +228,7 @@
       estadoEl.textContent = "Registros eliminados.";
     });
 
+    renderMedidasEnVivo(null);
     renderLista();
   </script>
 </body>
