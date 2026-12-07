@@ -1,35 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Reconocimiento Facial</title>
-    <link rel="stylesheet" href="estilos.css">
- <script defer src="https://jsdelivr.net"></script>
-  <script defer src="app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro y Reconocimiento Facial Móvil</title>
+  <link rel="stylesheet" href="./estilos.css" />
 </head>
 <body>
-    <h2>Control Facial Móvil artificial</h2>
-    <div id="estado">Cargando modelos de IA...</div>
+  <h3>Registro y Reconocimiento Facial</h3>
 
-  <!-- Cámara -->
-  <div class="camara-box">
-    <video id="video" autoplay muted playsinline></video>
-  </div>
+  <section id="seccionCamara" class="seccion">
+    <div class="seccion-titulo">1. Cámara y Registro</div>
 
-  <!-- Formulario de registro y validación -->
-  <div class="formulario">
-    <input type="text" id="nombre" placeholder="Nombre completo">
-    <input type="text" id="cedula" placeholder="Cédula o ID">
-    <button id="btnRegistrar" disabled>1. Registrar Rostro y Datos</button>
-    <button id="btnReconocer" class="btn-reconocer" disabled>2. Escanear y Verificar</button>
-  </div>
+    <div class="stage">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="canvas"></canvas>
+    </div>
 
-  <!-- Sección donde se muestran SOLO LOS DATOS -->
-  <div class="panel-datos">
-    <h3>Datos Guardados (<span id="contador">0</span>)</h3>
-    <ul id="lista-datos"></ul>
-  </div>
+    <div class="panel">
+      <button id="btnCamara" type="button">Iniciar cámara</button>
 
+      <div class="row-datos">
+        <input id="nombreInput" type="text" placeholder="Nombre..." autocomplete="given-name" />
+        <input id="apellidoInput" type="text" placeholder="Apellido..." autocomplete="family-name" />
+      </div>
+
+      <div class="row">
+        <button id="btnRegistrar" type="button">Registrar</button>
+        <button id="btnBorrar" type="button">Limpiar</button>
+      </div>
+
+      <div id="estado">Toca "Iniciar cámara" para comenzar.</div>
+      <div id="mensajeExito" class="mensaje-exito" hidden></div>
+
+      <div id="medidasDetalle"></div>
+    </div>
+  </section>
+
+
+  <section id="seccionRegistrados" class="seccion">
+    <div class="seccion-titulo">2. Datos Registrados</div>
+    <p class="subtexto">Usuarios guardados localmente en este navegador (sin imágenes):</p>
+    <ul id="listaRostros"></ul>
+  </section>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
