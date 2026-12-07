@@ -1,185 +1,103 @@
-* {
-  box-sizing: border-box;
-}
-
 body {
+  font-family: Arial, sans-serif;
   margin: 0;
-  min-height: 100vh;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at top, #131b2e 0%, #070a12 75%);
-  color: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 16px;
-  gap: 14px;
+  padding: 15px;
+  background-color: #f4f4f9;
+  color: #333;
 }
 
-h3 {
-  margin: 4px 0;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
+h2, h3 {
   text-align: center;
-  background: linear-gradient(90deg, #00e5ff, #acfd00);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin-top: 5px;
 }
 
-.stage {
+.camara-box {
   position: relative;
   width: 100%;
   max-width: 400px;
-  aspect-ratio: 3 / 4;
-  border-radius: 20px;
+  margin: 0 auto 15px auto;
+  background: #000;
+  border-radius: 10px;
   overflow: hidden;
-  background: #0d1322;
-  border: 1.5px solid rgba(0, 229, 255, 0.35);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 229, 255, 0.12);
 }
 
-video,
-canvas {
-  position: absolute;
-  inset: 0;
+video {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: block;
 }
 
-.panel {
-  width: 100%;
-  max-width: 400px;
+.formulario {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(10px);
-  padding: 14px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 400px;
+  margin: 0 auto 20px auto;
 }
 
-.row {
-  display: flex;
-  gap: 8px;
+input, button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
 }
 
-input,
 button {
-  padding: 12px 14px;
-  border-radius: 12px;
+  background-color: #007bff;
+  color: white;
   border: none;
-  font-size: 15px;
-  transition: transform 0.12s ease, filter 0.15s ease;
-}
-
-button:active {
-  transform: scale(0.98);
-}
-
-input {
-  flex: 1;
-  min-width: 0;
-  background: #0f172a;
-  color: #f8fafc;
-  border: 1px solid #26354d;
-  outline: none;
-}
-
-input:focus {
-  border-color: #00e5ff;
-  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
-}
-
-input::placeholder {
-  color: #7c8ba1;
-}
-
-button {
-  font-weight: 700;
+  font-weight: bold;
   cursor: pointer;
 }
 
-#btnCamara {
-  width: 100%;
-  background: linear-gradient(135deg, #00e5ff 0%, #0ea5e9 100%);
-  color: #04131c;
-  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.28);
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
 }
 
-#btnRegistrar {
-  background: linear-gradient(135deg, #acfd00 0%, #65d300 100%);
-  color: #091402;
-  box-shadow: 0 4px 14px rgba(172, 253, 0, 0.22);
-}
-
-#btnBorrar {
-  background: #1e293b;
-  color: #cbd5e1;
-  border: 1px solid #334155;
+.btn-reconocer {
+  background-color: #28a745;
 }
 
 #estado {
-  font-size: 13.5px;
-  color: #a5f3fc;
-  background: rgba(0, 229, 255, 0.08);
-  border: 1px solid rgba(0, 229, 255, 0.18);
-  border-radius: 10px;
-  padding: 8px 10px;
   text-align: center;
-  min-height: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #d9534f;
 }
 
-#medidasDetalle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 10px;
+.panel-datos {
+  max-width: 400px;
+  margin: 0 auto;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-.medida-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  background: #111827;
-  border: 1px solid #1f2937;
-  border-radius: 8px;
-  padding: 6px 8px;
-  font-size: 12px;
-}
-
-.medida-item span {
-  color: #cbd5e1;
-}
-
-.medida-item strong {
-  color: #00e5ff;
-  font-variant-numeric: tabular-nums;
-}
-
-#listaRostros {
+ul {
   list-style: none;
   padding: 0;
-  margin: 2px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  margin: 0;
 }
 
-#listaRostros li {
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-left: 3.5px solid #acfd00;
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 14px;
-  color: #f1f5f9;
+li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+.fecha-registro {
+  color: #666;
+}
+
+.btn-borrar {
+  background-color: #dc3545;
+  padding: 6px 10px;
+  font-size: 12px;
 }
