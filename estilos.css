@@ -131,16 +131,35 @@ button {
   min-height: 20px;
 }
 
-#rasgosEnVivo {
+#medidasDetalle {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   background: #0f172a;
   border: 1px solid #1e293b;
   border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 13px;
-  color: #e2e8f0;
+  padding: 10px;
+}
+
+.medida-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.medida-item span {
+  color: #cbd5e1;
+}
+
+.medida-item strong {
+  color: #00e5ff;
+  font-variant-numeric: tabular-nums;
 }
 
 #listaRostros {
